@@ -1,0 +1,30 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        UID: 1000
+        GID: 1000
+
+    container_name: laravel-template-app
+
+    working_dir: /var/www/html
+
+    init: true
+
+    volumes:
+      - .:/var/www/html
+      - cache_composer:/home/sviluppatore/.composer
+      - cache_bun:/home/sviluppatore/.bun
+
+    ports:
+      - "8000:8000"
+      - "9000:9000"
+      - "5173:5173"
+
+    restart: unless-stopped
+
+volumes:
+  cache_composer:
+  cache_bun:
