@@ -4,7 +4,7 @@ import react from "@vitejs/plugin-react";
 import laravel from "laravel-vite-plugin";
 import { defineConfig } from "vite";
 
-const ENTITY_ROOT = path.resolve("../app");
+const ENTITY_ROOT = path.resolve("app");
 let debounceTimer = null;
 let ziggyDebounceTimer = null;
 
@@ -85,7 +85,7 @@ export default defineConfig({
         runZiggyGenerate();
       },
       configureServer(server) {
-        server.watcher.add(path.resolve("../routes"));
+        server.watcher.add(path.resolve("routes"));
         server.watcher.on("change", (file) => {
           const normalized = file.replace(/\\/g, "/");
           if (normalized.endsWith(".php") && normalized.includes("/routes/")) {
@@ -105,27 +105,16 @@ export default defineConfig({
           groups: [
             {
               name: "react-vendor",
-              // minSize: 100000, // 100KB
-              // maxSize: 250000, // 250KB
               test: /node_modules\/react|react-dom|@inertiajs/,
               priority: 20,
             },
             {
               name: "vendor",
-              // minSize: 100000, // 100KB
-              // maxSize: 250000, // 250KB
               test: /node_modules/,
               priority: 10,
             },
           ],
         },
-        // manualChunks: {
-        //   vendor: [
-        //     'react',
-        //     'react-dom',
-        //     '@inertiajs/react',
-        //   ],
-        // },
       },
     },
     // Abilita Rolldown come bundling engine
@@ -141,17 +130,11 @@ export default defineConfig({
     host: "0.0.0.0",
     port: 5173,
     strictPort: true,
-    hmr: {
-      host: "192.168.1.127",
-    },
+    // abilitare ws solo per accessi da rete (es. tablet)
+    // ws: {
+    //   host: "192.168.1.127",
+    //   protocol: "ws",
+    //   port: 5173,
+    // },
   },
-  // server: {
-  //   watch: {
-  //     ignored: [
-  //       '**',
-  //       '!resources/js/**/*',
-  //       '!vite.config.js'
-  //     ]
-  //   }
-  // }
 });
